@@ -25,7 +25,8 @@ function art(s,f,mode=0){
  for(let k=0,i=0;i<4096&&k<r.length;){const b=r.charCodeAt(k++);let n=(b>>4)+1;const v=b&15;if(!v&&n===16)n+=r.charCodeAt(k++);
   for(;n--&&i<4096;i++)if(v){const q=mode===1?[8,34,38]:mode===2?P[v].map(x=>x*.62|0):P[v];im.data.set([...q,255],i*4)}}
  g.putImageData(im,0,0);return cache[key]=c}
-const known=s=>S.dex[s]===2,pic=(c,s,mode)=>{c.width=c.height=64;c.getContext('2d').drawImage(art(s,0,mode),0,0)};
+const known=s=>S.dex[s]>1,own=s=>S.dex[s]===2,  // (3: caught, then given to a friend: shown, but not counted)
+ pic=(c,s,mode)=>{c.width=c.height=64;c.getContext('2d').drawImage(art(s,0,mode),0,0)};
 
 // ---- a creature you can spin: its front and back pictures are the two faces of a thick pixel cut-out
 class Spin{
@@ -61,7 +62,7 @@ function land(){const c=$('land'),w=c.width=Math.max(90,Math.round(c.clientWidth
  for(let i=0;i<w*.7;i++){const x=i*37%w,y=h*.88+i*13%(h*.12);R(x,y,1,2,'#74c06a');if(i%5===0)R(x,y-1,2,2,i%2?'#fff':'#f890c0')}}
 
 // ---- the collection
-const list=()=>D.order.filter(s=>(el<0||D.species[s].e===el)&&(flt==='all'||(flt==='got'?known(s):flt==='spk'?S.sp[s]:!known(s))));
+const list=()=>D.order.filter(s=>(el<0||D.species[s].e===el)&&(flt==='all'||(flt==='got'?own(s):flt==='spk'?S.sp[s]:!own(s))));
 const pager=(id,p,n)=>{$(id).hidden=n<2;$(id).innerHTML=`<button data-d="-1" ${p?'':'disabled'}>Back</button><span>Page ${p+1} of ${n}</span><button data-d="1" ${p<n-1?'':'disabled'}>More</button>`};
 function grid(){let l=list();const N=Math.max(1,Math.ceil(l.length/16));gp=Math.min(gp,N-1);pager('gpg',gp,N);l=l.slice(gp*16,gp*16+16);$('none').hidden=l.length>0;
  $('grid').innerHTML=l.map(s=>`<button data-s="${s}" class="${known(s)?'':'no'}${S.sp[s]?' sp':''}" ${s===cur?'aria-current="true"':''}><canvas></canvas>${S.dex[s]?D.species[s].n:'???'}</button>`).join('');
@@ -75,7 +76,7 @@ function hint(s){const x=D.species[s],p=pre(s),h=[];
  return h.join(' ')}
 function show(s,open){cur=s;const x=D.species[s],k=known(s),m=S.dex[s]>0,v=$('view');v.style.setProperty('--el',EC[x.e]);v.style.setProperty('--et',ET[x.e]);big.set(s,!k,S.sp[s]);$('vpet').setAttribute('aria-label',m?x.n:'Mystery creature');
  let f=s;while(pre(f)>=0)f=pre(f);const line=[];for(;f>=0;f=D.species[f].evo)line.push(f);
- $('info').innerHTML=`<div><p>No. ${D.order.indexOf(s)+1}</p><h3>${m?x.n:'???'}</h3></div><div class="tags"><span class="e">${EL[x.e]}</span><span>${RA[x.r]}</span><span>${S.sp[s]?'Caught, sparkling':k?'Caught':m?'Seen, not caught yet':'Not met yet'}</span></div>`
+ $('info').innerHTML=`<div><p>No. ${D.order.indexOf(s)+1}</p><h3>${m?x.n:'???'}</h3></div><div class="tags"><span class="e">${EL[x.e]}</span><span>${RA[x.r]}</span><span>${S.dex[s]===3?'Given to a friend':S.sp[s]?'Caught, sparkling':k?'Caught':m?'Seen, not caught yet':'Not met yet'}</span></div>`
  +(k?`<p>${esc(x.t)}</p><div class="st">${['Health','Attack','Defense','Speed'].map((n,i)=>`<span>${n}</span><i style="--w:${x.st[i]}%"></i><span>${x.st[i]}</span>`).join('')}</div>`:`<p><b>Hint:</b> ${hint(s)}</p>`)
  +(line.length>1?`<div class="evo">${line.map((q,i)=>`${i?'<span aria-hidden="true">&#9654;</span>':''}<button data-s="${q}" ${q===s?'aria-current="true"':''}><canvas></canvas>${S.dex[q]?D.species[q].n:'???'}</button>`).join('')}</div>`:'');
  for(const b of $('info').querySelectorAll('button'))pic(b.firstChild,+b.dataset.s,known(+b.dataset.s)?0:1);
@@ -102,15 +103,15 @@ function shelf(){const l=D.awards.filter((a,i)=>S.aw[i]===got),P=innerWidth<700?
 
 // ---- everything else on the page
 function fill(sample){
- const main=D.species.map((x,i)=>i).filter(i=>D.species[i].r<4),n=main.filter(known).length,sp=S.sp.filter(Boolean).length,seen=S.dex.filter(v=>v===1).length,date=new Date(S.day*864e5).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
- $('name').textContent=S.name;$('when').textContent='As of '+date;$('cnt').textContent=n+'/150';$('cntx').textContent=`caught, ${sp} sparkling, ${seen} more seen`;
+ const main=D.species.map((x,i)=>i).filter(i=>D.species[i].r<4),n=main.filter(own).length,sp=S.sp.filter(Boolean).length,seen=S.dex.filter(v=>v===1).length,date=new Date(S.day*864e5).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
+ $('name').textContent=S.name;$('when').textContent=S.day?'As of '+date:'';$('cnt').textContent=n+'/150';$('cntx').textContent=`caught, ${sp} sparkling, ${seen} more seen`;
  const p=S.team[S.pal]||S.team[0];if(p){hero.set(p.s,0,p.sp);$('hname').textContent=`${D.species[p.s].n}, level ${p.lv}`;$('hpet').setAttribute('aria-label','Partner: '+D.species[p.s].n)}
  $('steps').textContent=nf(S.steps);$('stepbar').style.width=Math.min(100,S.steps/S.goal*100)+'%';$('steptx').textContent=S.steps>=S.goal?`Goal of ${nf(S.goal)} reached`:`${nf(S.goal-S.steps)} more to reach the goal of ${nf(S.goal)}`;
  const e=S.streak%3,on=S.egg?3:e;$('egg').innerHTML=[0,1,2].map(i=>`<i class="${i<on?'on':''}"></i>`).join('');
  $('eggtx').textContent=S.egg?`An egg is waiting. It hatches in ${nf(S.left)} steps.`:`${e} of 3 goal days in a row. ${3-e} more for an egg.`;
- $('days').textContent=S.days+' days';$('total').textContent=nf(S.total)+' steps walked in all';
+ $('days').textContent=S.days+(S.days===1?' day':' days');$('total').textContent=nf(S.total)+' steps walked in all';
  $('flt').innerHTML=[['all','All'],['got','Caught'],['spk','Sparkling'],['miss','Still to find']].map(([f,t])=>`<button data-f="${f}">${t}</button>`).join('');
- const per=EL.map((_,i)=>{const a=main.filter(s=>D.species[s].e===i);return[a.filter(known).length,a.length]});
+ const per=EL.map((_,i)=>{const a=main.filter(s=>D.species[s].e===i);return[a.filter(own).length,a.length]});
  $('els').innerHTML=EL.map((t,i)=>`<button data-e="${i}" style="--c:${EC[i]};--t:${ET[i]}">${t}<small>${per[i].join('/')}</small></button>`).join('');
  $('mates').innerHTML=S.team.map((m,i)=>`<button data-s="${m.s}" style="--c:${EC[D.species[m.s].e]}"><span class="pic"><canvas></canvas></span><span class="tx"><b>${D.species[m.s].n}</b>Level ${m.lv}${i===S.pal?', partner':''}${m.sp?', sparkling':''}<br>Fitness ${m.fit}%<br>${m.mv.map(q=>D.moves[q][0]).join(', ')}</span></button>`).join('');
  [...$('mates').children].forEach((b,i)=>pic(b.querySelector('canvas'),S.team[i].s,0));
