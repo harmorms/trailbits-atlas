@@ -131,7 +131,7 @@ let N=null,up=0;
 const news=()=>{const n=Math.ceil(N.length/6);pager('upg',up,n);$('ulist').innerHTML=N.slice(up*6,up*6+6).map(([v,d,t,l],i)=>`<details name="up" ${up+i?'':'open'}><summary><b>${esc(v)}</b><span>${esc(t)}</span><small>${esc(d)}</small></summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')};
 $('ib').onclick=()=>{shut();$('crew').innerHTML=(S?S.team:[]).map(()=>'<canvas></canvas>').join('');[...$('crew').children].forEach((c,i)=>pic(c,S.team[i].s,0));
  up=0;document.body.classList.add('lock');$('about').showModal();$('ups').scrollTop=$('abb').scrollTop=0;
- if(N)news();else fetch('news.json?v=95ca8447').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('ulist').textContent='The updates didn’t load. Check the internet connection and try again.'})};
+ if(N)news();else fetch('news.json?v=00c921ff').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('ulist').textContent='The updates didn’t load. Check the internet connection and try again.'})};
 const unlock=()=>document.body.classList.remove('lock'),bye=()=>{$('about').close();unlock()};
 $('abx').onclick=bye;$('about').onclick=e=>{if(e.target===$('about'))bye()};$('about').onclose=unlock;
 $('upg').onclick=e=>{const b=e.target.closest('button');if(b){up+=+b.dataset.d;news();$('ups').scrollTop=0}};
