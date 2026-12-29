@@ -8,16 +8,16 @@
 <style>
 :root{color-scheme:light;--ink:#181828;--teal:#0f4446;--tile:#25736f;--sun:#f8d870;--pink:#c93577;--sky:#9adcf0;--el:#3888e8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--teal);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--teal);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}html{overscroll-behavior:none;background:var(--ink)}
 h1,h2,h3,.px{font-family:"Jersey 15","Nunito",sans-serif;line-height:1;margin:0;font-weight:400}
 h1{font-size:clamp(50px,9vw,76px)}h2{font-size:clamp(42px,6vw,56px)}h3{font-size:29px}p{margin:0}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
 canvas{display:block;image-rendering:pixelated}
 button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-#tabs{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}#tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:6px;max-width:760px}
+#tabs{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}#tabs .in{display:flex;gap:4px;padding-block:6px}
 #tabs button{background:none;min-height:48px;font-size:17px}#tabs button[aria-selected=true]{background:var(--sun);color:var(--ink)}
-[hidden]{display:none!important}.tab{min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px)}#ranger{display:flex;flex-direction:column;background:var(--ink)}#hero{flex:1;display:grid}#hero .in{width:100%;height:100%}
+[hidden]{display:none!important}.tab{min-height:calc(100vh - 60px);min-height:calc(100svh - 116px)}#ranger{display:flex;flex-direction:column;background:var(--ink)}#hero{flex:1;display:grid}#hero .in{width:100%;height:100%}
 .pg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700}.pg button{padding:0 20px;background:var(--ink);color:#fff}.pg button:disabled{opacity:.35;cursor:default}
 /* hero */
 #hero{position:relative;background:var(--sky);overflow:hidden}
@@ -47,7 +47,7 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 #grid canvas{width:min(100%,84px);height:auto;margin:0 auto 2px}#grid .no{background:#1a5a5a;color:#d3e8e6}
 #grid button[aria-current=true]{background:#fff;color:var(--ink)}#grid .sp::after{content:"";position:absolute;top:7px;right:7px;width:14px;height:14px;background:var(--sun);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 #none{margin-top:20px}
-#view{position:sticky;top:72px;background:#fff;color:var(--ink);max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain}
+#view{background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 #stage{position:relative;background:var(--el);overflow:hidden}#stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:rgba(24,24,40,.22)}
 #stage canvas{position:relative;z-index:1;width:min(100%,360px);margin:auto;cursor:grab;touch-action:pan-y}
 #stage p{position:absolute;z-index:2;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 3px #181828,0 0 6px #181828;pointer-events:none}
@@ -57,7 +57,7 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 .evo{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.evo button{background:#e4eef0;padding:4px 6px;font-size:13px;width:88px}.evo canvas{width:56px;height:56px;margin:auto}.evo button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--el)}
 #nav{display:flex;background:var(--ink);color:#fff;position:sticky;bottom:0;z-index:3}#nav button{flex:1;background:none}#nav button+button{border-left:1px solid #44445e}
 #close{display:none}
-@media(max-width:699px){#two{display:block}#view{display:none;position:fixed;inset:0;z-index:9;max-height:none}#view.open{display:flex;flex-direction:column}#info{flex:1 0 auto}#close{display:block}#stage{flex:none}body.lock{overflow:hidden}}
+@media(max-width:699px),(max-height:599px){#two{display:block}#stage canvas{width:min(100%,360px,60vh)}#view{display:none;position:fixed;inset:0;z-index:9;max-height:none}#view.open{display:flex;flex-direction:column}#info{flex:1 0 auto}#close{display:block}#stage{flex:none}body.lock{overflow:hidden}}
 /* team */
 #team{background:var(--sky);padding-block:24px 32px}
 #mates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -73,8 +73,50 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 #shelf svg{display:block;width:30px;height:34px;margin-bottom:6px}
 footer{background:var(--ink);color:#fff;padding-block:16px;font-size:14px}#aflt button{background:#fff8;color:var(--ink)}#aflt button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:no-preference){#grid button:hover canvas,.evo button:hover canvas{transform:translateY(-4px)}#grid canvas{transition:transform .15s}}
-</style></head><body>
-<nav id="tabs"><div class="in" role="tablist" aria-label="Sections"><button role="tab" id="t-ranger" aria-controls="ranger" aria-selected="true">Ranger</button><button role="tab" id="t-col" aria-controls="col" aria-selected="false" tabindex="-1">Atlas</button><button role="tab" id="t-team" aria-controls="team" aria-selected="false" tabindex="-1">Team</button><button role="tab" id="t-aw" aria-controls="aw" aria-selected="false" tabindex="-1">Awards</button></div></nav>
+/* full screen button */
+#tabs [role=tablist]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1}
+#fs{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;flex:none}#fs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3}
+#fs .out,.full #fs .into{display:none}.full #fs .out{display:block}
+@media(max-width:699px){#fs span{display:none}#tabs button{padding:0 4px;font-size:16px}#fs{width:44px}}
+@supports(-webkit-touch-callout:none){.full #tabs .in{padding-left:72px}} /* (the iPad puts its own X in that corner) */
+/* tablets and computers: every tab fits the screen, so the page itself never scrolls (app.js "sheet" is the opposite of this query) */
+@media(min-width:700px) and (min-height:600px){
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+#tabs,footer{flex:none}footer{padding-block:10px}body:not([data-tab=ranger]) footer{display:none}
+.tab{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:none}
+#hero{min-height:260px}#hero .in{min-height:0;padding-top:20px}#hero canvas.pet{width:min(100%,44vh)}#today .in{padding-block:20px}
+#col,#team,#aw{padding-block:16px}#col>.in,#team>.in,#aw>.in{height:100%;width:100%}
+#col>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,42%);grid-template-rows:auto auto minmax(0,1fr);gap:10px 20px}
+#two{display:contents}#flt,#els{grid-column:1;margin:0}#flt{gap:6px}#flt button{padding:0 12px;font-size:15px}
+#two>div{grid-column:1;display:flex;flex-direction:column;min-height:0}#grid{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#grid button{min-height:0;padding:4px 2px 6px;display:flex;flex-direction:column}#grid canvas{flex:1;min-height:0;width:100%;object-fit:contain;margin:0}.pg{margin-top:10px}
+#view{grid-column:2;grid-row:1/4;position:relative;top:0;max-height:none;overscroll-behavior:none;display:flex;flex-direction:column}
+#stage{flex:1 0 200px}#stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#info{flex:none}#nav{flex:none}
+#team>.in,#aw>.in{display:flex;flex-direction:column}
+#mates{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));margin-top:14px}#mates .pic{flex:1;min-height:64px;position:relative}#mates canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#shelf{flex:1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(max-content,1fr))}#aw .row{margin-top:0}
+.evo{flex-wrap:nowrap}.evo button{flex:0 1 88px}.evo canvas{width:56px;max-width:100%}
+}
+@media(min-width:700px) and (min-height:900px){#shelf div{display:flex;flex-direction:column;justify-content:center;font-size:15px}#shelf b{font-size:17px}#shelf svg{width:48px;height:54px}}
+@media(min-width:1000px) and (min-height:600px) and (max-height:899px){#shelf{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(max-content,1fr))}}
+/* a tablet on its side: the creature beside its name, so its whole card fits */
+@media(min-width:700px) and (min-height:600px) and (max-height:899px){
+#view{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:minmax(95px,1fr) minmax(95px,1fr);grid-auto-rows:auto;font-size:15px;line-height:1.42}
+#stage{grid-column:1;grid-row:1/3}#info{display:contents}#info>*{grid-column:1/-1;margin:12px 18px 0}
+#info>:first-child{grid-column:2;grid-row:1;align-self:end;margin:0 14px 8px}#info>:nth-child(2){grid-column:2;grid-row:2;align-content:start;margin:0 14px}
+#info h3{font-size:40px}#info>:last-child{margin-bottom:14px}#nav{grid-column:1/-1;align-self:end}}
+/* foldables and small tablets: the same card, a little tighter */
+@media(min-width:700px) and (min-height:600px) and (max-height:899px) and (max-width:1100px),(min-width:700px) and (min-height:600px) and (max-height:699px){
+#view{font-size:14px;line-height:1.36;grid-template-rows:minmax(80px,1fr) minmax(76px,1fr)}#info>*{margin:9px 14px 0}#info>:first-child,#info>:nth-child(2){margin-inline:10px}
+#info h3{font-size:32px}#info>:last-child{margin-bottom:10px}.tags{gap:4px}.tags span{padding:2px 7px;font-size:13px}.st{font-size:13px;gap:1px 8px}.st i{height:8px}
+.evo button{font-size:12px;padding:2px 3px}.evo canvas{height:44px;object-fit:contain}#aw h2{font-size:38px}#near{margin:8px 0 12px}#shelf{margin-top:10px;gap:8px}#shelf div{padding:8px 12px;font-size:13px}#shelf svg{height:28px;width:25px;margin-bottom:3px}}
+@media(min-width:700px) and (max-width:819px) and (min-height:900px){.evo button{font-size:12px;padding:4px 3px}#info{padding:14px 16px 16px;gap:9px;font-size:15px}}
+/* a tablet held upright: room for a big partner, and two teammates across */
+@media(min-width:700px) and (min-height:900px) and (orientation:portrait){
+#hero .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#hero canvas.pet{width:min(100%,46vh)}
+#mates{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
+</style></head><body data-tab="ranger">
+<nav id="tabs"><div class="in"><div role="tablist" aria-label="Sections"><button role="tab" id="t-ranger" aria-controls="ranger" aria-selected="true">Ranger</button><button role="tab" id="t-col" aria-controls="col" aria-selected="false" tabindex="-1">Atlas</button><button role="tab" id="t-team" aria-controls="team" aria-selected="false" tabindex="-1">Team</button><button role="tab" id="t-aw" aria-controls="aw" aria-selected="false" tabindex="-1">Awards</button></div><button id="fs" hidden aria-label="Full screen"><svg class="into" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v5H2M18 7h-5V2M13 18v-5h5M2 13h5v5"/></svg><span>Full screen</span></button></div></nav>
 <div class="tab" id="ranger" role="tabpanel" aria-labelledby="t-ranger"><header id="hero"><canvas id="land" aria-hidden="true"></canvas><div class="in">
 <div id="who"><p>Trailbits ranger</p><h1 id="name">Loading…</h1><p id="when"></p><div class="cnt px" id="cnt"></div><p id="cntx"></p></div>
 <div id="pal"><canvas class="pet" id="hpet" role="img" aria-label="Partner"></canvas><b id="hname"></b></div></div></header>

@@ -2,7 +2,8 @@
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n.toLocaleString('en-US');
 const EL=['Fire','Water','Earth','Electric','Dark','Light','Ice','Plant','Wind','Metal'],
  EC=['#c8401a','#2f74c8','#835c37','#f0c018','#503878','#f0d070','#88c0e8','#2f7d38','#68b8b0','#686878'],ET=['#fff','#fff','#fff','#181828','#fff','#181828','#181828','#fff','#181828','#fff'],
- RA=['Common','Uncommon','Rare','Very rare','Mythical'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ RA=['Common','Uncommon','Rare','Very rare','Mythical'],still=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ sheet=matchMedia('(max-width:699px),(max-height:599px)');  // small screens: the creature card opens over the page (same query as index.html)
 let D,S,cur=0,flt='all',el=-1,gp=0,ap=0,got=1,tab='ranger';
 
 // ---- the snapshot from the QR code (layout: atlas-page/export.py)
@@ -81,15 +82,15 @@ function show(s,open){cur=s;const x=D.species[s],k=known(s),m=S.dex[s]>0,v=$('vi
  +(line.length>1?`<div class="evo">${line.map((q,i)=>`${i?'<span aria-hidden="true">&#9654;</span>':''}<button data-s="${q}" ${q===s?'aria-current="true"':''}><canvas></canvas>${S.dex[q]?D.species[q].n:'???'}</button>`).join('')}</div>`:'');
  for(const b of $('info').querySelectorAll('button'))pic(b.firstChild,+b.dataset.s,known(+b.dataset.s)?0:1);
  for(const b of $('grid').children)+b.dataset.s===s?b.setAttribute('aria-current',true):b.removeAttribute('aria-current');
- v.scrollTop=0;if(open&&innerWidth<700){v.classList.add('open');document.body.classList.add('lock');$('close').focus({preventScroll:true})}}
+ v.scrollTop=0;if(open&&sheet.matches){v.classList.add('open');document.body.classList.add('lock');$('close').focus({preventScroll:true})}}
 function shut(){if(!$('view').classList.contains('open'))return;$('view').classList.remove('open');document.body.classList.remove('lock');$('grid').querySelector('[aria-current]')?.focus()}
 function step(d){const l=list();if(!l.length)return;const i=l.indexOf(cur),j=(i<0?0:i+d+l.length)%l.length;if((j>>4)!==gp){gp=j>>4;grid()}show(l[j])}
 const pick=e=>{const b=e.target.closest('button[data-s]');if(b)show(+b.dataset.s,1)};
 $('grid').onclick=$('info').onclick=pick;$('mates').onclick=e=>{const b=e.target.closest('button');if(!b)return;find(+b.dataset.s);go('col');show(+b.dataset.s,1)};
 const find=s=>{flt='all';el=D.species[s].e;gp=list().indexOf(s)>>4;grid()};
-function go(t,f){tab=t;for(const b of $('tabs').querySelectorAll('button')){const o=b.id==='t-'+t;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$(b.id.slice(2)).hidden=!o;if(o&&f)b.focus()}scrollTo(0,0);if(t==='ranger'&&D)land()}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
-$('tabs').onkeydown=e=>{const T=['ranger','col','team','aw'],d={ArrowLeft:3,ArrowRight:1}[e.key];if(d){e.stopPropagation();go(T[(T.indexOf(tab)+d)%4],1)}};
+function go(t,f){tab=document.body.dataset.tab=t;for(const b of $('tabs').querySelectorAll('[role=tab]')){const o=b.id==='t-'+t;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$(b.id.slice(2)).hidden=!o;if(o&&f)b.focus()}scrollTo(0,0);$(t).scrollTop=0;if(t==='ranger'&&D)land()}
+$('tabs').onclick=e=>{const b=e.target.closest('[role=tab]');if(b)go(b.id.slice(2))};
+$('tabs').onkeydown=e=>{if(!e.target.closest('[role=tab]'))return;const T=['ranger','col','team','aw'],d={ArrowLeft:3,ArrowRight:1}[e.key];if(d){e.stopPropagation();go(T[(T.indexOf(tab)+d)%4],1)}};
 $('gpg').onclick=e=>{const b=e.target.closest('button');if(b){gp+=+b.dataset.d;grid()}};$('apg').onclick=e=>{const b=e.target.closest('button');if(b){ap+=+b.dataset.d;shelf()}};
 $('aflt').onclick=e=>{const b=e.target.closest('button');if(b){got=+b.dataset.g;ap=0;shelf()}};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=shut;
@@ -98,7 +99,7 @@ $('flt').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;gp
 
 // ---- the award shelf, 12 at a time (6 on a phone)
 const med=o=>`<svg viewBox="0 0 30 34" aria-hidden="true"><path d="M7 0h6l5 14h-6zM23 0h-6l-5 14h6z" fill="${o?'#c93577':'#a58a3c'}"/><circle cx="15" cy="22" r="11" fill="${o?'#f0c018':'#d9bb58'}"/><circle cx="15" cy="22" r="7" fill="${o?'#fff3b8':'#cbae4e'}"/></svg>`;
-function shelf(){const l=D.awards.filter((a,i)=>S.aw[i]===got),P=innerWidth<700?6:12,N=Math.max(1,Math.ceil(l.length/P));ap=Math.min(ap,N-1);pager('apg',ap,N);for(const b of $('aflt').children)b.setAttribute('aria-pressed',+b.dataset.g===got);
+function shelf(){const l=D.awards.filter((a,i)=>S.aw[i]===got),P=sheet.matches?6:12,N=Math.max(1,Math.ceil(l.length/P));ap=Math.min(ap,N-1);pager('apg',ap,N);for(const b of $('aflt').children)b.setAttribute('aria-pressed',+b.dataset.g===got);
  $('shelf').innerHTML=l.slice(ap*P,ap*P+P).map(a=>`<div class="${got?'on':''}">${med(got)}<b>${a[0]}</b>${a[1]}</div>`).join('')}
 
 // ---- everything else on the page
@@ -122,6 +123,13 @@ function fill(sample){
  $('foot').textContent=(sample?'Sample page: '+S.name+' is a made-up ranger. ':'')+'This is a snapshot. Scan the pet again to see the latest.';
  grid();show(p?p.s:D.order[0]);land()}
 addEventListener('hashchange',()=>location.reload());  // a new snapshot link opened in the same tab
-let lw=0;addEventListener('resize',()=>{if(D&&innerWidth!==lw){lw=innerWidth;land()}});
+new ResizeObserver(()=>{if(S&&$('land').clientWidth)land()}).observe($('land'));  // turned, folded or full screen: paint the landscape to fit
+sheet.onchange=()=>{if(S){shut();shelf()}};
+
+// ---- full screen (hidden where the browser can't do it, such as an iPhone)
+const R=document.documentElement,ask=R.requestFullscreen||R.webkitRequestFullscreen,isFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('fs').hidden=!(ask&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+$('fs').onclick=async()=>{try{await(isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):ask.call(R,{navigationUI:'hide'}))}catch{}};
+document.onfullscreenchange=document.onwebkitfullscreenchange=()=>{const f=!!isFull(),t=f?'Exit full screen':'Full screen';R.classList.toggle('full',f);$('fs').setAttribute('aria-label',t);$('fs').lastChild.textContent=t};
 fetch('atlas.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{D=d;const h=location.hash.slice(1);if(h)try{S=read(h)}catch{$('name').textContent='That link didn’t work';$('when').textContent='Scan the code on the pet again.';$('tabs').hidden=$('today').hidden=$('hname').hidden=true;return}else S=read(d.sample);fill(!h)}).catch(()=>{$('name').textContent='This page didn’t load';$('when').textContent='Check the internet connection and open it again.'});
 }
