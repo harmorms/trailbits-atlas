@@ -94,7 +94,7 @@ $('tabs').onkeydown=e=>{if(!e.target.closest('[role=tab]'))return;const T=['rang
 $('gpg').onclick=e=>{const b=e.target.closest('button');if(b){gp+=+b.dataset.d;grid()}};$('apg').onclick=e=>{const b=e.target.closest('button');if(b){ap+=+b.dataset.d;shelf()}};
 $('aflt').onclick=e=>{const b=e.target.closest('button');if(b){got=+b.dataset.g;ap=0;shelf()}};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=shut;
-addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(tab!=='col')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+addEventListener('keydown',e=>{if($('about').open)return;if(e.key==='Escape')shut();if(tab!=='col')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 $('flt').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;gp=0;grid()}};$('els').onclick=e=>{const b=e.target.closest('button');if(b){el=el===+b.dataset.e?-1:+b.dataset.e;gp=0;grid()}};
 
 // ---- the award shelf, 12 at a time (6 on a phone)
@@ -126,10 +126,20 @@ addEventListener('hashchange',()=>location.reload());  // a new snapshot link op
 new ResizeObserver(()=>{if(S&&$('land').clientWidth)land()}).observe($('land'));  // turned, folded or full screen: paint the landscape to fit
 sheet.onchange=()=>{if(S){shut();shelf()}};
 
+// ---- updates and thanks (the i button): news.json, newest first, 6 at a time
+let N=null,up=0;
+const news=()=>{const n=Math.ceil(N.length/6);pager('upg',up,n);$('ulist').innerHTML=N.slice(up*6,up*6+6).map(([v,d,t,l],i)=>`<details name="up" ${up+i?'':'open'}><summary><b>${esc(v)}</b><span>${esc(t)}</span><small>${esc(d)}</small></summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')};
+$('ib').onclick=()=>{shut();$('crew').innerHTML=(S?S.team:[]).map(()=>'<canvas></canvas>').join('');[...$('crew').children].forEach((c,i)=>pic(c,S.team[i].s,0));
+ up=0;document.body.classList.add('lock');$('about').showModal();$('ups').scrollTop=$('abb').scrollTop=0;
+ if(N)news();else fetch('news.json?v=95ca8447').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('ulist').textContent='The updates didn’t load. Check the internet connection and try again.'})};
+const unlock=()=>document.body.classList.remove('lock'),bye=()=>{$('about').close();unlock()};
+$('abx').onclick=bye;$('about').onclick=e=>{if(e.target===$('about'))bye()};$('about').onclose=unlock;
+$('upg').onclick=e=>{const b=e.target.closest('button');if(b){up+=+b.dataset.d;news();$('ups').scrollTop=0}};
+
 // ---- full screen (hidden where the browser can't do it, such as an iPhone)
 const R=document.documentElement,ask=R.requestFullscreen||R.webkitRequestFullscreen,isFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
 $('fs').hidden=!(ask&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
 $('fs').onclick=async()=>{try{await(isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):ask.call(R,{navigationUI:'hide'}))}catch{}};
-document.onfullscreenchange=document.onwebkitfullscreenchange=()=>{const f=!!isFull(),t=f?'Exit full screen':'Full screen';R.classList.toggle('full',f);$('fs').setAttribute('aria-label',t);$('fs').lastChild.textContent=t};
+document.onfullscreenchange=document.onwebkitfullscreenchange=()=>{const f=!!isFull(),t=f?'Exit full screen':'Full screen';R.classList.toggle('full',f);$('fs').setAttribute('aria-label',t);$('fs').title=t};
 fetch('atlas.json?v=af1b4871').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{D=d;const h=location.hash.slice(1);if(h)try{S=read(h)}catch{$('name').textContent='That link didn’t work';$('when').textContent='Scan the code on the pet again.';$('tabs').hidden=$('today').hidden=$('hname').hidden=true;return}else S=read(d.sample);fill(!h)}).catch(()=>{$('name').textContent='This page didn’t load';$('when').textContent='Check the internet connection and open it again.'});
 }

@@ -75,10 +75,20 @@ footer{background:var(--ink);color:#fff;padding-block:16px;font-size:14px}#aflt 
 @media(prefers-reduced-motion:no-preference){#grid button:hover canvas,.evo button:hover canvas{transform:translateY(-4px)}#grid canvas{transition:transform .15s}}
 /* full screen button */
 #tabs [role=tablist]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1}
-#fs{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;flex:none}#fs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3}
+#fs{display:flex;align-items:center;justify-content:center;flex:none;width:48px;padding:0}#ib{display:flex;align-items:center;justify-content:center;flex:none;width:48px;padding:0}#fs svg,#ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}#ib svg{width:26px;height:26px;stroke-width:2}
 #fs .out,.full #fs .into{display:none}.full #fs .out{display:block}
-@media(max-width:699px){#fs span{display:none}#tabs button{padding:0 4px;font-size:16px}#fs{width:44px}}
+@media(max-width:699px){#tabs .in{padding-inline:6px;gap:2px}#tabs button{padding:0 2px;font-size:16px}#tabs #fs,#tabs #ib{width:44px}}
 @supports(-webkit-touch-callout:none){.full #tabs .in{padding-left:72px}} /* (the iPad puts its own X in that corner) */
+/* updates and thanks */
+#about{border:0;padding:0;margin:auto;width:min(980px,calc(100% - 32px));height:min(720px,calc(100% - 32px));max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:hidden}
+#about[open]{display:flex;flex-direction:column}#about::backdrop{background:rgba(15,20,40,.72)}
+#abh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;background:var(--ink);color:#fff}#abh h2{font-size:36px}#abh button{background:var(--sun);color:var(--ink);padding:0 20px}
+#abb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);overflow:hidden}
+#ty{background:var(--sun);padding:22px;display:grid;align-content:center;gap:14px;text-align:center;overflow:auto}#ty h3{font-size:44px}#crew{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}#crew canvas{width:72px;height:72px}
+#ups{padding:18px 22px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}#ups .pg{margin-top:auto;padding-top:14px}
+#ups details{border-bottom:2px solid #e4eef0}#ups summary{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:50px;cursor:pointer;font-weight:800;list-style:none}#ups summary::-webkit-details-marker{display:none}
+#ups summary b{font:400 25px/1 "Jersey 15",sans-serif;color:var(--pink)}#ups summary small{font-size:13px;font-weight:600;color:#555568}#ups ul{margin:0 0 14px;padding-left:90px;font-size:15px}
+@media(max-width:699px){#about{width:100%;height:100%}#abb{display:block;overflow:auto;overscroll-behavior:contain}#ty{padding:18px;gap:8px;overflow:visible}#ty h3{font-size:38px}#crew canvas{width:52px;height:52px}#ups{padding:14px 16px;overflow:visible}#ups ul{padding-left:20px}#ups summary{grid-template-columns:52px minmax(0,1fr)}#ups summary small{grid-column:2;margin:-8px 0 8px}}
 /* tablets and computers: every tab fits the screen, so the page itself never scrolls (app.js "sheet" is the opposite of this query) */
 @media(min-width:700px) and (min-height:600px){
 body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
@@ -116,7 +126,7 @@ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:colu
 #hero .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#hero canvas.pet{width:min(100%,46vh)}
 #mates{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
 </style></head><body data-tab="ranger">
-<nav id="tabs"><div class="in"><div role="tablist" aria-label="Sections"><button role="tab" id="t-ranger" aria-controls="ranger" aria-selected="true">Ranger</button><button role="tab" id="t-col" aria-controls="col" aria-selected="false" tabindex="-1">Atlas</button><button role="tab" id="t-team" aria-controls="team" aria-selected="false" tabindex="-1">Team</button><button role="tab" id="t-aw" aria-controls="aw" aria-selected="false" tabindex="-1">Awards</button></div><button id="fs" hidden aria-label="Full screen"><svg class="into" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v5H2M18 7h-5V2M13 18v-5h5M2 13h5v5"/></svg><span>Full screen</span></button></div></nav>
+<nav id="tabs"><div class="in"><button id="fs" hidden aria-label="Full screen" title="Full screen"><svg class="into" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v5H2M18 7h-5V2M13 18v-5h5M2 13h5v5"/></svg></button><div role="tablist" aria-label="Sections"><button role="tab" id="t-ranger" aria-controls="ranger" aria-selected="true">Ranger</button><button role="tab" id="t-col" aria-controls="col" aria-selected="false" tabindex="-1">Atlas</button><button role="tab" id="t-team" aria-controls="team" aria-selected="false" tabindex="-1">Team</button><button role="tab" id="t-aw" aria-controls="aw" aria-selected="false" tabindex="-1">Awards</button></div><button id="ib" aria-label="About Trailbits: updates and thanks" title="Updates and thanks"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v6M10 5v2"/></svg></button></div></nav>
 <div class="tab" id="ranger" role="tabpanel" aria-labelledby="t-ranger"><header id="hero"><canvas id="land" aria-hidden="true"></canvas><div class="in">
 <div id="who"><p>Trailbits ranger</p><h1 id="name">Loading…</h1><p id="when"></p><div class="cnt px" id="cnt"></div><p id="cntx"></p></div>
 <div id="pal"><canvas class="pet" id="hpet" role="img" aria-label="Partner"></canvas><b id="hname"></b></div></div></header>
@@ -133,4 +143,7 @@ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:colu
 <section class="tab" id="team" role="tabpanel" aria-labelledby="t-team" hidden><div class="in"><h2>My team</h2><div id="mates"></div></div></section>
 <section class="tab" id="aw" role="tabpanel" aria-labelledby="t-aw" hidden><div class="in"><h2 id="awh">Awards</h2><div id="near"></div><div class="row" id="aflt" role="group" aria-label="Show"></div><div id="shelf"></div><div class="pg" id="apg"></div></div></section>
 <footer><div class="in"><p id="foot"></p></div></footer>
-<script src="app.js?v=a7d2ac99"></script></body></html>
+<dialog id="about" aria-labelledby="abt"><div id="abh"><h2 id="abt">About Trailbits</h2><button id="abx">Close</button></div><div id="abb">
+<section id="ty"><div id="crew" aria-hidden="true"></div><h3>Thank you!</h3><p>To our family testers: thank you for every walk, every catch and every bug you found. Trailbits got better because of you.</p><p><b>Made by Mike Harmor</b></p><p>And thank you for playing!</p></section>
+<section id="ups"><h3>Updates</h3><div id="ulist"></div><div class="pg" id="upg"></div></section></div></dialog>
+<script src="app.js?v=66aa4062"></script></body></html>
