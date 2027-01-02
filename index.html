@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <style>@font-face{font-family:"Jersey 15";src:url(fonts/jersey15.woff2) format("woff2");font-display:swap}@font-face{font-family:Nunito;font-weight:500 800;src:url(fonts/nunito.woff2) format("woff2");font-display:swap}</style>
 <style>
-:root{color-scheme:light;--ink:#181828;--teal:#0f4446;--tile:#25736f;--sun:#f8d870;--pink:#c93577;--sky:#9adcf0;--el:#3888e8}
+:root{color-scheme:only light;--ink:#181828;--teal:#0f4446;--tile:#25736f;--sun:#f8d870;--pink:#c93577;--sky:#9adcf0;--el:#3888e8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--teal);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}html{overscroll-behavior:none;background:var(--ink)}
 h1,h2,h3,.px{font-family:"Jersey 15","Nunito",sans-serif;line-height:1;margin:0;font-weight:400}
@@ -23,7 +23,8 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 #hero{position:relative;background:var(--sky);overflow:hidden}
 #land{position:absolute;inset:0;width:100%;height:100%}
 #hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:end;padding-block:28px 0;min-height:min(520px,60vh)}
-#who{align-self:start;padding-top:12px}#who p{font-weight:700}
+/* light words on their own dark plate: phones that force dark mode recolor words but not the painted sky */
+#who{align-self:start;justify-self:start;padding:14px 18px 16px;background:var(--ink);color:#fff}#who p{font-weight:700}
 #who .cnt{font-size:clamp(92px,17vw,168px);line-height:.85;margin-top:18px}#who .cnt+p{font-size:19px;font-weight:800}
 #hero canvas.pet{width:min(100%,440px);margin:auto;cursor:grab;touch-action:pan-y}
 #pal{text-align:center;padding-bottom:18px}#pal b{background:var(--ink);color:#fff;padding:8px 14px;display:inline-block;font-weight:700}
@@ -40,7 +41,7 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .row button{background:var(--tile);color:#fff;padding:0 16px}.row button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #els{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
-#els button{background:var(--c);color:var(--t);padding:6px 4px;font-size:14px;opacity:.96}#els small{display:block;font-weight:700;font-size:13px}
+#els button{background:var(--c);color:#fff;padding:6px 4px;font-size:14px;opacity:.96}#els small{display:block;font-weight:700;font-size:13px}
 #els button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
 #grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #grid button{background:var(--tile);color:#fff;padding:6px 2px 8px;font-size:13px;position:relative;overflow:hidden}
@@ -52,14 +53,14 @@ button{font:700 16px/1.2 Nunito,sans-serif;color:inherit;min-height:44px;border:
 #stage canvas{position:relative;z-index:1;width:min(100%,360px);margin:auto;cursor:grab;touch-action:pan-y}
 #stage p{position:absolute;z-index:2;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 3px #181828,0 0 6px #181828;pointer-events:none}
 #info{padding:18px 20px 22px;display:grid;gap:12px;align-content:start}#info h3{font-size:46px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:3px 10px;background:#e4eef0;font-weight:700;font-size:14px}.tags .e{background:var(--el);color:var(--et)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:3px 10px;background:#e4eef0;font-weight:700;font-size:14px}.tags .e{background:var(--et);color:#fff}
 .st{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:3px 10px;align-items:center;font-weight:700;font-size:14px}.st i{height:10px;background:linear-gradient(var(--el),var(--el)) 0/var(--w) 100% no-repeat #e4e8ee}
 .evo{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.evo button{background:#e4eef0;padding:4px 6px;font-size:13px;width:88px}.evo canvas{width:56px;height:56px;margin:auto}.evo button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--el)}
 #nav{display:flex;background:var(--ink);color:#fff;position:sticky;bottom:0;z-index:3}#nav button{flex:1;background:none}#nav button+button{border-left:1px solid #44445e}
 #close{display:none}
 @media(max-width:699px),(max-height:599px){#two{display:block}#stage canvas{width:min(100%,360px,60vh)}#view{display:none;position:fixed;inset:0;z-index:9;max-height:none}#view.open{display:flex;flex-direction:column}#info{flex:1 0 auto}#close{display:block}#stage{flex:none}body.lock{overflow:hidden}}
 /* team */
-#team{background:var(--sky);padding-block:24px 32px}
+#team{background:var(--sky);padding-block:24px 32px}#team h2{justify-self:start;align-self:flex-start;width:fit-content;padding:6px 16px 8px;background:var(--ink);color:#fff}
 #mates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 @media(max-width:640px){#mates canvas{width:84px!important;height:84px!important}#mates{gap:10px!important}.row{gap:6px}.row button{padding:0 11px;font-size:15px}#today .in{gap:18px 40px;padding-block:20px}}
 #mates button{background:#fff;text-align:left;padding:0 0 14px;font-weight:500;display:flex;flex-direction:column}#mates .pic{background:var(--c);width:100%}#mates canvas{width:112px;height:112px;margin:auto}
@@ -146,4 +147,4 @@ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:colu
 <dialog id="about" aria-labelledby="abt"><div id="abh"><h2 id="abt">About Trailbits</h2><button id="abx">Close</button></div><div id="abb">
 <section id="ty"><div id="crew" aria-hidden="true"></div><h3>Thank you!</h3><p>To our family testers: thank you for every walk, every catch and every bug you found. Trailbits got better because of you.</p><p><b>Made by Mike Harmor</b></p><p>And thank you for playing!</p></section>
 <section id="ups"><h3>Updates</h3><div id="ulist"></div><div class="pg" id="upg"></div></section></div></dialog>
-<script src="app.js?v=c875fb5a"></script></body></html>
+<script src="app.js?v=3219be49"></script></body></html>

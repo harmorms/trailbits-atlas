@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n.toLocaleString('en-US');
 const EL=['Fire','Water','Earth','Electric','Dark','Light','Ice','Plant','Wind','Metal'],
- EC=['#c8401a','#2f74c8','#835c37','#f0c018','#503878','#f0d070','#88c0e8','#2f7d38','#68b8b0','#686878'],ET=['#fff','#fff','#fff','#181828','#fff','#181828','#181828','#fff','#181828','#fff'],
+ EC=['#c8401a','#2f74c8','#835c37','#f0c018','#503878','#f0d070','#88c0e8','#2f7d38','#68b8b0','#686878'],ET=['#c8401a','#2f74c8','#835c37','#946c00','#503878','#8a7038','#3b78a4','#2f7d38','#2b7d76','#686878'], /* ET: behind white words, dark enough to read even when a phone forces dark mode */
  RA=['Common','Uncommon','Rare','Very rare','Mythical'],still=matchMedia('(prefers-reduced-motion:reduce)').matches,
  sheet=matchMedia('(max-width:699px),(max-height:599px)');  // small screens: the creature card opens over the page (same query as index.html)
 let D,S,cur=0,flt='all',el=-1,gp=0,ap=0,got=1,tab='ranger';
@@ -113,7 +113,7 @@ function fill(sample){
  $('days').textContent=S.days+(S.days===1?' day':' days');$('total').textContent=nf(S.total)+' steps walked in all';
  $('flt').innerHTML=[['all','All'],['got','Caught'],['spk','Sparkling'],['miss','Still to find']].map(([f,t])=>`<button data-f="${f}">${t}</button>`).join('');
  const per=EL.map((_,i)=>{const a=main.filter(s=>D.species[s].e===i);return[a.filter(own).length,a.length]});
- $('els').innerHTML=EL.map((t,i)=>`<button data-e="${i}" style="--c:${EC[i]};--t:${ET[i]}">${t}<small>${per[i].join('/')}</small></button>`).join('');
+ $('els').innerHTML=EL.map((t,i)=>`<button data-e="${i}" style="--c:${ET[i]}">${t}<small>${per[i].join('/')}</small></button>`).join('');
  $('mates').innerHTML=S.team.map((m,i)=>`<button data-s="${m.s}" style="--c:${EC[D.species[m.s].e]}"><span class="pic"><canvas></canvas></span><span class="tx"><b>${D.species[m.s].n}</b>Level ${m.lv}${i===S.pal?', partner':''}${m.sp?', sparkling':''}<br>Fitness ${m.fit}%<br>${m.mv.map(q=>D.moves[q][0]).join(', ')}</span></button>`).join('');
  [...$('mates').children].forEach((b,i)=>pic(b.querySelector('canvas'),S.team[i].s,0));
  const have=S.aw.filter(Boolean).length,A=t=>D.awards.findIndex(a=>a[0]===t),T=[['Collector',n,15],['Quarter Way',n,38],['Halfway There',n,75],['Almost There',n,113],['Completionist',n,150],['Three in a Row',S.streak,3],['Week Walker',S.streak,7],['Month Marcher',S.streak,30],['100K Club',S.total,1e5],['Half Million',S.total,5e5],['Millionaire Walker',S.total,1e6],['Sparkle Hoarder',sp,10],...EL.map((t,i)=>[t+' Master',...per[i]])];
