@@ -73,7 +73,7 @@ const pre=s=>D.species.findIndex(x=>x.evo===s);
 function hint(s){const x=D.species[s],p=pre(s),h=[];
  if(x.r===4)return'A legend. Complete the rest of the Atlas and it may come looking for you.';
  if(p>=0)h.push(D.species[p].link?`Trade ${S.dex[p]?'a '+D.species[p].n:'the one before it'} with a friend.`:`${S.dex[p]?D.species[p].n:'A smaller one'} grows into it around level ${D.species[p].lv[0]}.`);
- if(!(x.f&4))h.push(x.f&1?'It’s mostly met in the daytime.':x.f&2?'It’s mostly met at night.':'It can turn up on any walk.');
+ if(!(x.f&4))h.push(`It lives in ${['Fernwhistle Woods','Puddlebrook','Kitetail Hills','Crumblestone Canyon','Buzzbolt Flats','Snowdrop Peaks','Emberglow Ridge','Copperclank Works','Moonshade Grove','Lantern Summit'][x.h]}${x.f&8?' and comes out in the morning':x.f&1?' and comes out in the daytime':x.f&16?' and comes out in the evening':x.f&2?' and comes out after dark':''}.`);
  return h.join(' ')}
 function show(s,open){cur=s;const x=D.species[s],k=known(s),m=S.dex[s]>0,v=$('view');v.style.setProperty('--el',EC[x.e]);v.style.setProperty('--et',ET[x.e]);big.set(s,!k,S.sp[s]);$('vpet').setAttribute('aria-label',m?x.n:'Mystery creature');
  let f=s;while(pre(f)>=0)f=pre(f);const line=[];for(;f>=0;f=D.species[f].evo)line.push(f);
@@ -131,7 +131,7 @@ let N=null,up=0;
 const news=()=>{const n=Math.ceil(N.length/6);pager('upg',up,n);$('ulist').innerHTML=N.slice(up*6,up*6+6).map(([v,d,t,l],i)=>`<details name="up" ${up+i?'':'open'}><summary><b>${esc(v)}</b><span>${esc(t)}</span><small>${esc(d)}</small></summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')};
 $('ib').onclick=()=>{shut();$('crew').innerHTML=(S?S.team:[]).map(()=>'<canvas></canvas>').join('');[...$('crew').children].forEach((c,i)=>pic(c,S.team[i].s,0));
  up=0;document.body.classList.add('lock');$('about').showModal();$('ups').scrollTop=$('abb').scrollTop=0;
- if(N)news();else fetch('news.json?v=6b519650').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('ulist').textContent='The updates didn’t load. Check the internet connection and try again.'})};
+ if(N)news();else fetch('news.json?v=701fd6e5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('ulist').textContent='The updates didn’t load. Check the internet connection and try again.'})};
 const unlock=()=>document.body.classList.remove('lock'),bye=()=>{$('about').close();unlock()};
 $('abx').onclick=bye;$('about').onclick=e=>{if(e.target===$('about'))bye()};$('about').onclose=unlock;
 $('upg').onclick=e=>{const b=e.target.closest('button');if(b){up+=+b.dataset.d;news();$('ups').scrollTop=0}};
@@ -141,5 +141,5 @@ const R=document.documentElement,ask=R.requestFullscreen||R.webkitRequestFullscr
 $('fs').hidden=!(ask&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
 $('fs').onclick=async()=>{try{await(isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):ask.call(R,{navigationUI:'hide'}))}catch{}};
 document.onfullscreenchange=document.onwebkitfullscreenchange=()=>{const f=!!isFull(),t=f?'Exit full screen':'Full screen';R.classList.toggle('full',f);$('fs').setAttribute('aria-label',t);$('fs').title=t};
-fetch('atlas.json?v=af1b4871').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{D=d;const h=location.hash.slice(1);if(h)try{S=read(h)}catch{$('name').textContent='That link didn’t work';$('when').textContent='Scan the code on the pet again.';$('tabs').hidden=$('today').hidden=$('hname').hidden=true;return}else S=read(d.sample);fill(!h)}).catch(()=>{$('name').textContent='This page didn’t load';$('when').textContent='Check the internet connection and open it again.'});
+fetch('atlas.json?v=0fbb6aba').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{D=d;const h=location.hash.slice(1);if(h)try{S=read(h)}catch{$('name').textContent='That link didn’t work';$('when').textContent='Scan the code on the pet again.';$('tabs').hidden=$('today').hidden=$('hname').hidden=true;return}else S=read(d.sample);fill(!h)}).catch(()=>{$('name').textContent='This page didn’t load';$('when').textContent='Check the internet connection and open it again.'});
 }
